@@ -1,0 +1,7 @@
+# Données de l'utilisateur (base et fichiers joints)
+data/
+
+# Python portable, fourni dans le zip des Releases
+python/
+
+__pycache__/

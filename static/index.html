@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%230E6E66' stroke-width='2.4'%3E%3Crect x='2' y='4' width='12' height='5' rx='1.5'/%3E%3Crect x='8' y='11' width='15' height='5' rx='1.5'/%3E%3Crect x='5' y='18' width='9' height='5' rx='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/vendor/jodit/jodit.fat.min.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/accueil">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0E6E66" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="12" height="5" rx="1.5"/><rect x="8" y="11" width="15" height="5" rx="1.5"/><rect x="5" y="18" width="9" height="5" rx="1.5"/></svg>
+    <span>Project Planner</span>
+  </a>
+  <div class="project-switch" id="project-switch" hidden>
+    <label for="project-select" class="muted">Projet</label>
+    <select id="project-select"></select>
+    <button type="button" class="icon-btn" id="project-edit" title="Modifier le projet" aria-label="Modifier le projet">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg></button>
+  </div>
+  <nav aria-label="Vues" class="tabs">
+    <a href="#/accueil" data-tab="accueil">Projets</a>
+    <a href="#/ensemble" data-tab="ensemble" title="Tous les projets sur une seule frise">Ensemble</a>
+    <a href="#/planning" data-tab="planning">Planning</a>
+    <a href="#/documents" data-tab="documents" title="Les documents du projet, par étape">Documents</a>
+    <a href="#/semaine" data-tab="semaine">Semaine</a>
+    <a href="#/taches" data-tab="taches">À faire</a>
+    <a href="#/bibliotheque" data-tab="bibliotheque">Bibliothèque</a>
+    <a href="#/corbeille" data-tab="corbeille" title="Corbeille et sauvegardes">Corbeille</a>
+  </nav>
+  <form class="search-box" id="search-box" role="search">
+    <label for="search-input" class="sr-only">Rechercher dans tous les projets</label>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+    <input type="search" id="search-input" placeholder="Rechercher…" autocomplete="off" maxlength="200" title="Rechercher dans tous les projets (Ctrl+K)">
+    <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+  </form>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="/vendor/jodit/jodit.fat.min.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
